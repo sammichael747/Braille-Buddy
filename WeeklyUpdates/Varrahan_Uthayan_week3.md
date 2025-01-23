@@ -18,7 +18,7 @@ ___
   - I feel that the progress I made during the week was pretty good. We met all the goals that we set for ourselves. We settled on a project idea, and we have a base cost that we can meet. We also determined some of the hardware that will be used outside of the RPIs.
 5. ***What are you planning to do next week***? 
   - One goal that we have set for next week is discussing and potentially implementing a local database tha backs up data to the cloud.
-  - Another goal that we have in mind is to figure out how we will make the exteriors for our hardware device
+  - Another goal that we have in mind is to figure out how we will make the exteriors for our hardware device.
 6. ***Is anything blocking you that you need from others?*** 
   - There is nothing that is required by any other group members that is blocking any progress on my part. There are still general blockages such as lack of hardware, and some technical details regarding the wired connections to and from that hardware and our RPI's etc.
 
