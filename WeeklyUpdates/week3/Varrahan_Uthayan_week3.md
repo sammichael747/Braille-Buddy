@@ -1,7 +1,7 @@
 ## Weekly Individual Project Update Report
 ### Group number: L1-G3
 ### Student name: Varrahan Uthayan
-### Week: 3 (January 15 - January 25, 2025)
+### Week: 3 (January 15 - January 23, 2025)
 ___
 1. **How many hours did you spend on the project this week? (0-10)**
    4 hours

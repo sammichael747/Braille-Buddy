@@ -1,7 +1,7 @@
 ## Weekly Individual Project Update Report
 ### Group number: L1-G3
 ### Student name: Dania Mahmoud
-### Week: 3 (_Jan 15, 2025 - Jan 25, 2025_)
+### Week: 3 (_Jan 15, 2025 - Jan 23, 2025_)
 ___
 1. **How many hours did you spend on the project this week? 4**
 

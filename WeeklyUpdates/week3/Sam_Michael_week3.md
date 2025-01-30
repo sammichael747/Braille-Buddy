@@ -1,7 +1,7 @@
 ## Weekly Individual Project Update Report
 ### Group number: L1-G3
 ### Student name: Sam Michael
-### Week: 3 (Jan 15, 2025 - Jan 25, 2025)
+### Week: 3 (Jan 15, 2025 - Jan 23, 2025)
 ___
 1. **How many hours did you spend on the project this week? 4
 
