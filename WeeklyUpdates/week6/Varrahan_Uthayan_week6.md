@@ -1,7 +1,7 @@
 ## Weekly Individual Project Update Report
 ### Group number: L1-G3
 ### Student name: Varrahan Uthayan
-### Week: 4 (February 7 - February 13 , 2025)
+### Week: 6 (February 7 - February 13 , 2025)
 ___
 1. **How many hours did you spend on the project this week? (0-10)**
    10 hours
@@ -19,5 +19,5 @@ ___
 5. ***What are you planning to do next week***? 
   - One goal that we have set for next week is discussing and potentially implementing a local database tha backs up data to the cloud, as we focused a lot more on the GUI and webserver this week.
 6. ***Is anything blocking you that you need from others?*** 
-  - There is nothing that is required by any other group members that is blocking any progress on my part. There are still general blockages such as lack of hardware, and some technical details regarding the wired connections to and from that hardware and our RPIs etc.
+  - There is nothing that is required by any other group members that is blocking any progress on my part. There are no current blockers that I face from the team.
 
