@@ -15,21 +15,22 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
+
     <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
         <div class="container">
             <a class="navbar-brand" href="#">Braille Buddy</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" aria-controls="navbarNav" 
+                aria-expanded="false" aria-label="Toggle navigation" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="#learning">Learning</a>
+                        <a class="nav-link" href="/learning">Learning</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#reading">Reading</a>
+                        <a class="nav-link" href="/reading">Reading</a>
                     </li>
                 </ul>
             </div>
@@ -48,9 +49,10 @@
     <!-- Learning Section -->
     <div class="container" id="learning">
         <h2 class="mt-5">Learning Mode</h2>
-        <p>In this section, you will be given tests to help you learn Braille.</p>
-        <!-- Placeholder for future tests -->
-        <button class="btn btn-primary">Start Learning</button>
+        <p>In this section, you can can view a diagram for text to braille conversion or can receive test your knowledge of braille.</p>
+        <a href="/learning">
+            <button type="button" class="btn btn-primary" aria-label="Go to Learning Mode">Go to Learning Mode</button>
+        </a>
     </div>
 
     <!-- Division for Spacing -->
@@ -59,24 +61,19 @@
     <!-- Reading Section -->
     <div class="container" id="reading">
         <h2 class="mt-5">Reading Mode</h2>
-        <p>Upload a file or a photo, and we'll convert it into Braille for you!</p>
-
-        <!-- File Upload -->
-        <form action="/upload" method="post" enctype="multipart/form-data">
-            <div class="mb-3">
-                <label for="fileUpload" class="form-label">Upload File or Photo</label>
-                <input type="file" class="form-control" id="fileUpload" name="file" required>
-            </div>
-            <button type="submit" class="btn btn-success">Upload and Convert</button>
-        </form>
+        <p>In this section, you can upload a files or take a photos and we will convert it into braille for you to be able to read.</p>
+        <a href="/reading">
+            <button type="button" class="btn btn-success" aria-label="Go to Reading Mode">Go to Reading Mode</button>
+        </a>
     </div>
 
     <!-- Division for Spacing -->
     <hr class="my-5">
 
     <!-- Footer -->
-    <footer class="text-center mt-5 py-3 bg-dark text-white">
+    <footer class="mt-5 py-3 text-center bg-dark text-white">
         &copy; 2025 Braille Buddy
     </footer>
+    
 </body>
 </html>
