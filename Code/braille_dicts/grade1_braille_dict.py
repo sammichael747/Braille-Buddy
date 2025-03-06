@@ -1,4 +1,4 @@
-charToMatrix = {
+grd1_charToMatrix = {
     " " : [[False,False],[False,False],[False,False]],
     "a" : [
             [True,False],
@@ -198,6 +198,17 @@ charToMatrix = {
             [False,False],
             [True,True]]
         ],
+    '__': [
+            [[False,False],
+            [False,True],
+            [False,False]],
+            [[False,False],
+            [False,False],
+            [False,True]],
+            [[False,False],
+            [False,False],
+            [True,True]]
+        ],
     ';': [
             [False,False],
             [True,False],
@@ -213,14 +224,30 @@ charToMatrix = {
             [True,True],
             [True,False]
         ],
+    # '...' : [
+    #         [False,False],
+    #         [True,True],
+    #         [True,False]
+    #     ],
+    '/' : [
+            [[False,True],
+            [False,True],
+            [False,True]],
+            [[False,True],
+            [False,False],
+            [True,False]]
+        ],
+    "\\" : [
+            [[False,True],
+            [False,True],
+            [False,True]],
+            [[True,False],
+            [False,False],
+            [False,True]]
+        ],
     '"': [
             [False,False],
             [True,False],
-            [True,True]
-        ],
-    '#': [
-            [False,True],
-            [False,True],
             [True,True]
         ],
     ',': [
@@ -238,7 +265,128 @@ charToMatrix = {
             [True,True],
             [False,True]
         ],
-    
+    # Grouping punctuation
+    '(': [
+            [[False,False],
+            [False,True],
+            [False,False]],
+            [[True,False],
+            [True,False],
+            [False,True]]
+        ],
+    ')': [
+            [[False,False],
+            [False,True],
+            [False,False]],
+            [[False,True],
+            [False,True],
+            [True,False]]
+        ],
+    '[': [
+            [[False,True],
+            [False,False],
+            [False,True]],
+            [[True,False],
+            [True,False],
+            [False,True]]
+        ],
+    ']': [
+            [[False,True],
+            [False,False],
+            [False,True]],
+            [[False,True],
+            [False,True],
+            [True,False]]
+        ],
+    '{': [
+            [[False,True],
+            [False,True],
+            [False,True]],
+            [[True,False],
+            [True,False],
+            [False,True]]
+        ],
+    '}': [
+            [[False,True],
+            [False,True],
+            [False,True]],
+            [[False,True],
+            [False,True],
+            [True,False]]
+        ],
+    '<': [
+            [[False,True],
+            [False,False],
+            [False,False]],
+            [[True,False],
+            [True,False],
+            [False,True]]
+        ],
+    '<': [
+            [[False,True],
+            [False,False],
+            [False,False]],
+            [[False,True],
+            [False,True],
+            [True,False]]
+        ],
+    '=': [
+            [[False,False],
+            [False,True],
+            [False,False]],
+            [[False,False],
+            [True,True],
+            [True,True]]
+        ],
+    '$': [
+            [[False,True],
+            [False,False],
+            [False,False]],
+            [[False,True],
+            [True,False],
+            [True,False]]
+        ],
+    # Special Symbols
+    '%': [
+            [[False,True],
+            [False,False],
+            [False,True]],
+            [[False,False],
+            [False,True],
+            [True,True]]
+        ],
+    '#': [
+            [[False,True],
+            [False,True],
+            [False,True]],
+            [[True,True],
+            [False,True],
+            [False,True]]
+        ],
+    '&': [
+            [[False,True],
+            [False,False],
+            [False,False]],
+            [[True,True],
+            [True,False],
+            [True,True]]
+        ],
+    '@': [
+            [[False,True],
+            [False,False],
+            [False,False]],
+            [[True,False],
+            [False,False],
+            [False,False]]
+        ],
+    '*': [
+            [[False,False],
+            [False,True],
+            [False,False]],
+            [[False,False],
+            [False,True],
+            [True,False]]
+        ],
 }
 
 

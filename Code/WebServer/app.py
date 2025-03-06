@@ -48,7 +48,7 @@ def boolean_matrix_conversion(chars, mode):
         message.append([[True, True, True],[True, True, True]])
 
     for char in chars:
-        message.append(charToMatrix[char.lower()])
+        message.append([[True, False, True],[False, True, False]])
     return message
 
 @app.route('/upload', methods=['POST'])
