@@ -4,7 +4,6 @@ import random
 import string
 import os
 import pickle
-from braille_dict import charToMatrix
 
 app = Flask(__name__)
 
