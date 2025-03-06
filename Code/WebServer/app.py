@@ -4,6 +4,7 @@ import random
 import string
 import os
 import pickle
+from braille_dict import charToMatrix
 
 app = Flask(__name__)
 
@@ -47,7 +48,7 @@ def boolean_matrix_conversion(chars, mode):
         message.append([[True, True, True],[True, True, True]])
 
     for char in chars:
-        message.append([[True, False, True],[False, True, False]])
+        message.append(charToMatrix[char.lower()])
     return message
 
 @app.route('/upload', methods=['POST'])
