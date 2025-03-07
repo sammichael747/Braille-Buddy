@@ -1,5 +1,30 @@
+# Virtual environments
 *venv
-__pycache__
-*node_modules*
+
+# Mac build files
+*.DS_Store*
+
+# Unnecessary binaries
+*.bin*
+
+# Database files
 *.db*
+
+# Database configuration files
 */database-app-config.json*
+
+# Unnecessary git files that can be added
+*.git
+
+# Unnecessary files and folders from python builds 
+*__pycache__*
+instance/
+.webassets-cache
+
+# Environment variable files
+*.env*
+
+# Unnecessary files from javascript builds
+*.npm
+*.vscode/*
+*/node_modules*
