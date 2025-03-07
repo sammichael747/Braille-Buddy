@@ -11,8 +11,10 @@ app = Flask(__name__)
 
 app.secret_key = os.urandom(8)
 
-BB_RPI_IP = "127.0.0.1" 
+BB_RPI_IP = "raspberrypi.local" 
 BB_RPI_PORT = 6000 
+
+DB_RPI_IP = "raspberrypi.local" 
 
 def send_to_bb_rpi(message):
     """
@@ -94,7 +96,7 @@ def check_answer():
     if session["index"] == 9:
         total_time = round(time.time() - session["start_time"], 2)
         print(session["email"], session["score"], total_time)
-        status = db_rq.post("http://localhost:10000/data/addEntry", json = {"email": session["email"], "score": session["score"], "duration": total_time})
+        status = db_rq.post(f"http://{DB_RPI_IP}:10000/data/addEntry", json = {"email": session["email"], "score": session["score"], "duration": total_time})
         if status.status_code != 200:
             return Response('Error with Test Data', status=400)
         send_to_bb_rpi("complete")
@@ -113,13 +115,13 @@ def check_credentials():
     session["password"] = request.form.get("password")
     
     if request.form.get("option") == "login":
-        status = db_rq.post("http://localhost:10000/account/login", json = {"email": session["email"], "password": session["password"]})
+        status = db_rq.post(f"http://{DB_RPI_IP}:10000/account/login", json = {"email": session["email"], "password": session["password"]})
         if status.status_code == 200:
             session["logged_in"] = True
             return home()
         return Response('Incorrect login', status=400)
     elif request.form.get("option") == "sign_up":
-        status = db_rq.post("http://localhost:10000/account/signUp", json = {"email": session["email"], "password": session["password"]})
+        status = db_rq.post(f"http://{DB_RPI_IP}:10000/account/signUp", json = {"email": session["email"], "password": session["password"]})
         if status.status_code == 200:
             session["logged_in"] = True
             return home()
@@ -132,7 +134,7 @@ def change_password_modal():
     """
     Make the change password modal appear
     """
-    status = db_rq.get(f"http://localhost:10000/data/tests?email={session['email']}")  
+    status = db_rq.get(f"http://{DB_RPI_IP}:10000/data/tests?email={session['email']}")  
     if status.status_code == 200:
         tests = status.json()["data"]
 
@@ -157,7 +159,7 @@ def change_password():
         return Response('Passwords can\'t match', status=400)
 
     if old_password == session["password"]:
-        status = db_rq.post("http://localhost:10000/account/changePassword", json = {"email": session["email"], "password": old_password, "newPassword": new_password})
+        status = db_rq.post(f"http://{DB_RPI_IP}:10000/account/changePassword", json = {"email": session["email"], "password": old_password, "newPassword": new_password})
         if status.status_code == 200:
             session["password"] = new_password
             return settings()
@@ -173,7 +175,7 @@ def push_to_cloud():
     """
     Push the test score data to the firebase real time database
     """
-    status = db_rq.post(f"http://localhost:10000/data/upload?email={session['email']}")
+    status = db_rq.post(f"http://{DB_RPI_IP}:10000/data/upload?email={session['email']}")
     if status.status_code == 200:
         return settings()
     return Response('Problem with pushing to cloud', status=400)
@@ -201,7 +203,7 @@ def settings():
     if not session["logged_in"]:
         return home()
 
-    status = db_rq.get(f"http://localhost:10000/data/tests?email={session['email']}")  
+    status = db_rq.get(f"http://{DB_RPI_IP}:10000/data/tests?email={session['email']}")  
     if status.status_code == 200:
         tests = status.json()["data"]
 

@@ -1,7 +1,7 @@
 import socket
 import pickle
 
-BB_RPI_IP = "127.0.0.1" 
+BB_RPI_IP = "raspberrypi.local" 
 BB_RPI_PORT = 6000 
 
 def send(message):

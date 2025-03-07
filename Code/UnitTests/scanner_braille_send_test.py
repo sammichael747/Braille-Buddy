@@ -9,6 +9,8 @@ sys.path.append(os.path.abspath(code_dir))
 
 from send import send 
 
+DB_RPI_IP = "raspberrypi.local" 
+
 class Test_Scanner_Braille_Send(unittest.TestCase):
     @patch("socket.socket")
     def test_scanner_braille_send(self, socket):
@@ -28,7 +30,7 @@ class Test_Scanner_Braille_Send(unittest.TestCase):
             send(message)
 
             # Make sure connect was called
-            sb_rpi_socket.connect.assert_called_once_with(("127.0.0.1", 6000))
+            sb_rpi_socket.connect.assert_called_once_with((DB_RPI_IP, 6000))
 
             # Confirm send worked
             self.assertTrue(sb_rpi_socket.send.called)
