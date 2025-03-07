@@ -8,7 +8,7 @@ def receive():
     """
     bb_rpi_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM) 
     bb_rpi_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1) 
-    bb_rpi_socket.bind(('0.0.0.0', 5555)) 
+    bb_rpi_socket.bind(('0.0.0.0', 6000)) 
     bb_rpi_socket.listen(1) 
 
     print("Braille Board ready, waiting for connections...") # For debugging will remove late
