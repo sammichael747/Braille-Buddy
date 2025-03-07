@@ -11,8 +11,8 @@ app = Flask(__name__)
 
 app.secret_key = os.urandom(8)
 
-BB_RPI_IP = "127.0.0.1"  # Will adjust to hostname after with needed library installed
-BB_RPI_PORT = 5555 # Will adjust to proper port
+BB_RPI_IP = "127.0.0.1" 
+BB_RPI_PORT = 6000 
 
 def send_to_bb_rpi(message):
     """
