@@ -4,6 +4,8 @@ import random
 import string
 import os
 import pickle
+import requests as db_rq
+import time
 
 app = Flask(__name__)
 
@@ -44,10 +46,10 @@ def boolean_matrix_conversion(chars, mode):
     """
     message = []
     if not mode:
-        message.append([[True, True, True],[True, True, True]])
+        message.append([[True, True], [True, True], [True, True]])
 
     for char in chars:
-        message.append([[True, False, True],[False, True, False]])
+        message.append([[True, False], [True, False], [True, False]])
     return message
 
 @app.route('/upload', methods=['POST'])
@@ -76,6 +78,7 @@ def start_braille_test():
     """
     message = braille_test_data()
     send_to_bb_rpi(message)
+    session["start_time"] = time.time()
     return render_template("braille_test.html")
 
 @app.route('/submit', methods=['POST'])
@@ -89,24 +92,120 @@ def check_answer():
         session["score"] += 1
 
     if session["index"] == 9:
+        total_time = round(time.time() - session["start_time"], 2)
+        print(session["email"], session["score"], total_time)
+        status = db_rq.post("http://localhost:10000/data/addEntry", json = {"email": session["email"], "score": session["score"], "duration": total_time})
+        if status.status_code != 200:
+            return Response('Error with Test Data', status=400)
         send_to_bb_rpi("complete")
-        return render_template("braille_test.html", answers = session["chars"], score = session["score"], complete_test = True)
+        return render_template("braille_test.html", answers = session["chars"], score = session["score"], complete_test = True, total_time = total_time)
 
     send_to_bb_rpi("next")
     session["index"] += 1
     return render_template("braille_test.html")
 
+@app.route('/credentials', methods=['POST'])
+def check_credentials():
+    """
+    Check if the user's login was correct or creates account for user
+    """
+    session["email"] = request.form.get("email")
+    session["password"] = request.form.get("password")
+    
+    if request.form.get("option") == "login":
+        status = db_rq.post("http://localhost:10000/account/login", json = {"email": session["email"], "password": session["password"]})
+        if status.status_code == 200:
+            session["logged_in"] = True
+            return home()
+        return Response('Incorrect login', status=400)
+    elif request.form.get("option") == "sign_up":
+        status = db_rq.post("http://localhost:10000/account/signUp", json = {"email": session["email"], "password": session["password"]})
+        if status.status_code == 200:
+            session["logged_in"] = True
+            return home()
+        return Response('Incorrect credential format. Email: Incorrect standard email format. Emails can also not be repeated. Password: Must be between 8-25 characters with no spaces.', status=400)
+
+    return Response('Error with login/signup', status=400)
+
+@app.route('/password/modal', methods=['POST'])
+def change_password_modal():
+    """
+    Make the change password modal appear
+    """
+    status = db_rq.get(f"http://localhost:10000/data/tests?email={session['email']}")  
+    if status.status_code == 200:
+        tests = status.json()["data"]
+
+    return render_template('settings.html', email = session["email"], password = "*" * len(session["password"]), change_password = True, tests = tests) 
+
+@app.route('/password/cancel', methods=['POST'])
+def change_password_cancel():
+    """
+    Make the change password modal cancel
+    """
+    return settings()
+
+@app.route('/password/change', methods=['POST'])
+def change_password():
+    """
+    Change the password of user
+    """
+    old_password = request.form.get("old_password")
+    new_password = request.form.get("new_password")
+
+    if old_password == new_password:
+        return Response('Passwords can\'t match', status=400)
+
+    if old_password == session["password"]:
+        status = db_rq.post("http://localhost:10000/account/changePassword", json = {"email": session["email"], "password": old_password, "newPassword": new_password})
+        if status.status_code == 200:
+            session["password"] = new_password
+            return settings()
+        elif status.status_code == 400:
+            return Response('Password doesn\'t match proper format. Password: Must be between 8-25 characters with no spaces.', status=400)
+    else:
+        return Response('Incorrect password', status=400)
+
+    return Response('Problem with password change', status=400)
+
+@app.route('/push/cloud', methods=['POST'])
+def push_to_cloud():
+    """
+    Push the test score data to the firebase real time database
+    """
+    status = db_rq.post(f"http://localhost:10000/data/upload?email={session['email']}")
+    if status.status_code == 200:
+        return settings()
+    return Response('Problem with pushing to cloud', status=400)
+
 @app.route("/")
 def home():
-    return render_template("index.html")
+    if "logged_in" not in session:
+        session["logged_in"] = False
+    return render_template("index.html", logged_in = session["logged_in"])
 
 @app.route('/learning')
 def learning_mode():
+    if not session["logged_in"]:
+        return home()
     return render_template('learning_mode.html') 
 
 @app.route('/reading')
 def reading_mode():
+    if not session["logged_in"]:
+        return home()
     return render_template('reading_mode.html') 
+
+@app.route('/settings')
+def settings():
+    if not session["logged_in"]:
+        return home()
+
+    status = db_rq.get(f"http://localhost:10000/data/tests?email={session['email']}")  
+    if status.status_code == 200:
+        tests = status.json()["data"]
+
+    return render_template('settings.html', email = session["email"], password = "*" * len(session["password"]), change_password = False, tests = tests) 
 
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000, debug=True)

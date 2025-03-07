@@ -29,7 +29,7 @@ def receive():
             if isinstance(decoded_data, str):
                 print("Learning Mode Message") # For debugging will remove late
             elif isinstance(decoded_data, list) and len(decoded_data) >= 1:
-                if decoded_data[0] == [[True, True, True],[True, True, True]]:
+                if decoded_data[0] == [[True, True], [True, True], [True, True]]:
                     decoded_data.pop(0)
                     print("Start Learning Mode") # For debugging will remove late
                 else:

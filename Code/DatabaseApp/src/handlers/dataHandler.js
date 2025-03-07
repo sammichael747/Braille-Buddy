@@ -11,7 +11,7 @@ export class DataHandler {
     // Route handler to add test data into SQL database
     async addTestToDB(request, response) {
         const { email, score, duration } = request.body;
-        if (!email || !score || !duration) {
+        if (!email || score == null || score == undefined || duration == null || duration == undefined) {
             return response.status(400).json({code: 400, error: 'Not all fields are present in request'});
         }
         try {

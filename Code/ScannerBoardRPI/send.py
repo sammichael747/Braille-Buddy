@@ -23,6 +23,6 @@ if __name__ == "__main__":
     while True:
         # Simulate button and send dummy data on button press (Will remove some later)
         user_input = input("Press \"enter\" to take the photo") 
-        message = [[True, False, True],[False, True, False]] 
+        message = [[True, False], [True, False], [True, False]] 
         send(message)
         print("Photo Taken") 

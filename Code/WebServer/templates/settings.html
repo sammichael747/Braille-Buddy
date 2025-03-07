@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Braille Buddy</title>
+    <!-- Bootstrap for styling -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" 
+        crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" 
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/style.css') }}">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Braille Buddy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" aria-controls="navbarNav" 
+                aria-expanded="false" aria-label="Toggle navigation" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/learning">Learning</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reading">Reading</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Settings</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Change Password -->
+    {% if change_password %}
+    <div class="behind-modal modal fade show d-block" tabindex="-1" aria-labelledby="loginModal" aria-hidden="false">
+        <div class="modal-dialog modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Change Password</h5>
+            </div>
+            <div class="modal-body">
+                <form action="/password/change" method="post">
+                    <div class="form-group mb-2">
+                        <label for="old_password">Old Password:</label>
+                        <input name="old_password" id="old_password" type="password" class="form-control" aria-describedby="Old Password" placeholder="Old Password">
+                    </div>
+                    <div class="form-group mb-3">
+                        <label for="new_password">New Password:</label>
+                        <input name="new_password" id="new_password" type="password" class="form-control" placeholder="New Password">
+                    </div>
+                    <button type="submit" class="btn btn-primary mb-2">Change Password</button>
+                </form>
+                <form action="/password/cancel" method="post">
+                    <button type="submit" class="btn btn-danger">Cancel</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Welcome Section -->
+    <div class="container">
+        <h1 class="mt-5">Settings</h1>
+        <p>Here you can view and configure your information.</p>
+    </div>
+
+    <!-- Division -->
+    <hr class="my-5">
+
+    <!-- User Information -->
+    <div class="container">
+        <h2>User Information</h2>
+        <span class="size-font-medium">
+            <p>Email:<input class="form-control" type="text" placeholder="{{ email }}" readonly></p>
+            <p>Password:<input class="form-control" type="text" placeholder="{{ password }}" readonly></p>
+            <form action="/password/modal" method="post">
+                <button type="submit" class="btn btn-primary" aria-label="Change Password">Change Password</button>
+            </form>
+        </span>
+    </div>
+
+    <!-- Division -->
+    <hr class="my-5">
+
+    <!-- Test Data -->
+    <div class="container">
+        <h2 class="mt-5">Test Data</h2>
+        <span class="size-font-medium">
+            <p>Data of up to your last 10 tests:</p>
+            {% if tests == [] %}
+            <p>&nbsp;&nbsp;&nbsp;&nbsp;You have not completed any tests</p>
+            {% endif %}
+            {% for test in tests %}
+            <p>&nbsp;&nbsp;&nbsp;&nbsp;{{loop.index}}. Score: {{test["score"]}}/10, Duration of test: {{test["timeToComplete"]}}, Date of test: {{test["dateOfTest"]}}</p>
+            {% endfor %}
+            <p>Push all your test score data to the cloud:</p>
+            <form action="/push/cloud" method="post">
+                <button type="submit" class="btn btn-success" aria-label="Push to Cloud">Push to Cloud</button>
+            </form>
+        </span>
+    </div>
+
+    <!-- Division -->
+    <hr class="my-5">
+
+    <!-- Footer -->
+    <footer class="mt-5 py-3 text-center bg-dark text-white">
+        &copy; 2025 Braille Buddy
+    </footer>
+    
+</body>
+</html>

@@ -170,7 +170,7 @@ export class DataService {
                 console.log('Email does not exist');
                 return false;
             }
-            const responseQuery = `SELECT score, timeToComplete, dateOfTest FROM TestInformation WHERE email = ?`;
+            const responseQuery = `SELECT score, timeToComplete, dateOfTest FROM TestInformation WHERE email = ? ORDER BY dateOfTest DESC LIMIT 10`;
             const responseValue = [email];
             result = await new Promise((resolve, reject) => {
                 this.db.all(responseQuery, responseValue, (err, rows) => {
