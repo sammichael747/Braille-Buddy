@@ -1,7 +1,7 @@
 ## Weekly Individual Project Update Report
 ### Group number: L1-G3
 ### Student name: Joseph Marques
-### Week: 8 (February 27 - March 8, 2025)
+### Week: 9 (February 27 - March 8, 2025)
 ___
 1. **How many hours did you spend on the project this week?**
    - 28
