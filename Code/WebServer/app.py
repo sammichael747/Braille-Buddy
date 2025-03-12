@@ -7,6 +7,8 @@ import pickle
 import requests as db_rq
 import time
 
+from braille_to_txt import convert_to_braille
+
 app = Flask(__name__)
 
 app.secret_key = os.urandom(8)
@@ -49,9 +51,7 @@ def boolean_matrix_conversion(chars, mode):
     message = []
     if not mode:
         message.append([[True, True], [True, True], [True, True]])
-
-    for char in chars:
-        message.append([[True, False], [True, False], [True, False]])
+    message.append(convert_to_braille(chars))
     return message
 
 @app.route('/upload', methods=['POST'])

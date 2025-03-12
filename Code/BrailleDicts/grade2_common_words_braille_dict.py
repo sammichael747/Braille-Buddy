@@ -1,4 +1,5 @@
-commonWords_ToMatrix = {
+def commonWords_ToMatrix() :
+    return {
     # Strong Contractions
     "and" : [
             [True,True],

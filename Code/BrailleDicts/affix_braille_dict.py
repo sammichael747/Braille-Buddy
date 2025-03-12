@@ -1,4 +1,5 @@
-affixDict = {
+def affixDict():
+    return {
     # strong groupsigns
     "ch": [[True, False], [False, False], [False, True]],
     "sh": [[True, True], [False, False], [False, True]],

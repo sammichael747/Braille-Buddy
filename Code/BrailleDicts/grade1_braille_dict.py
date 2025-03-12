@@ -1,4 +1,6 @@
-grd1_charToMatrix = {
+
+def grd1_charToMatrix():
+    return {
     " " : [[False,False],[False,False],[False,False]],
     "a" : [
             [True,False],
