@@ -1,7 +1,7 @@
-from .grade1_braille_dict import grd1_charToMatrix
+from .grade1_braille_dict import grd1_letter_charToMatrix
 
 def shortwords() : 
-    grd1_dict = grd1_charToMatrix()
+    grd1_dict = grd1_letter_charToMatrix()
     return {
     "about": [grd1_dict['a'], grd1_dict['b']],
     "above": [grd1_dict['a'], grd1_dict['b'],grd1_dict['v']],

@@ -1,5 +1,59 @@
 
-def grd1_charToMatrix():
+def grd1_num_charToMatrix():
+    return {
+    '0': [
+            [True,False],
+            [False,True],
+            [True,True]
+        ],
+    '1': [
+            [True,False],
+            [True,False],
+            [False,False]
+        ],
+    '2': [
+            [True,False],
+            [True,False],
+            [False,False]
+        ],
+    '3': [
+            [True,True],
+            [False,False],
+            [False,False]
+        ],
+    '4': [
+            [True,True],
+            [False,True],
+            [False,False]
+        ],
+    '5': [
+            [True,False],
+            [False,True],
+            [False,False]
+        ],
+    '6': [
+            [True,False],
+            [False,True],
+            [True,True]
+        ],
+    '7': [
+            [True,False],
+            [False,True],
+            [True,True]
+        ],
+    '8': [
+            [True,False],
+            [False,True],
+            [True,True]
+        ],
+    '9': [
+            [True,False],
+            [False,True],
+            [True,True]
+        ]
+    }
+
+def grd1_letter_charToMatrix():
     return {
     " " : [[False,False],[False,False],[False,False]],
     "a" : [
@@ -128,56 +182,6 @@ def grd1_charToMatrix():
             [True,True]
         ],
     "z" : [
-            [True,False],
-            [False,True],
-            [True,True]
-        ],
-    '0': [
-            [True,False],
-            [False,True],
-            [True,True]
-        ],
-    '1': [
-            [True,False],
-            [True,False],
-            [False,False]
-        ],
-    '2': [
-            [True,False],
-            [True,False],
-            [False,False]
-        ],
-    '3': [
-            [True,True],
-            [False,False],
-            [False,False]
-        ],
-    '4': [
-            [True,True],
-            [False,True],
-            [False,False]
-        ],
-    '5': [
-            [True,False],
-            [False,True],
-            [False,False]
-        ],
-    '6': [
-            [True,False],
-            [False,True],
-            [True,True]
-        ],
-    '7': [
-            [True,False],
-            [False,True],
-            [True,True]
-        ],
-    '8': [
-            [True,False],
-            [False,True],
-            [True,True]
-        ],
-    '9': [
             [True,False],
             [False,True],
             [True,True]

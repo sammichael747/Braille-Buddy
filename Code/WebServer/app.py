@@ -7,7 +7,7 @@ import pickle
 import requests as db_rq
 import time
 
-from braille_to_txt import convert_to_braille
+from braille_to_txt import convert_to_braille, convert_to_grd1_braille
 
 app = Flask(__name__)
 
@@ -51,7 +51,9 @@ def boolean_matrix_conversion(chars, mode):
     message = []
     if not mode:
         message.append([[True, True], [True, True], [True, True]])
-    message.append(convert_to_braille(chars))
+        message.append(convert_to_grd1_braille(chars))
+    else:
+        message.append(convert_to_braille(chars))
     return message
 
 @app.route('/upload', methods=['POST'])
@@ -65,11 +67,11 @@ def file_upload():
         return Response('File upload error', status=400)
 
     try:
-        file_char_list = list(file.read().decode('utf-8'))
+        file_char_str = file.read().decode('utf-8')
     except Exception as e:
         return Response(f'File decode error: {str(e)}', status=400)
 
-    file_char_converted = boolean_matrix_conversion(file_char_list, 1)
+    file_char_converted = boolean_matrix_conversion(file_char_str, 1)
     send_to_bb_rpi(file_char_converted)
     return render_template('reading_mode.html', uploaded = True) 
 

@@ -2,6 +2,8 @@ import socket
 import json
 import pickle
 
+decode_data = None
+
 def receive():
     """
     Loop forever waiting until data received from socket
@@ -39,6 +41,13 @@ def receive():
             return f"Error with receive: {str(e)}" 
 
         connection_socket.close()
+
+def getData() -> list[list[bool]]:
+    if (decode_data):
+        temp = decoded_data
+        decoded_data =None
+    return temp
+
 
 if __name__ == "__main__":
     data = receive()
