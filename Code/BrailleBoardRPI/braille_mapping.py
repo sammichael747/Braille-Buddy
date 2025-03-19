@@ -45,25 +45,16 @@ def display_braille_matrix(matrix: list[list[bool]]):
     for row in range(3):
         for col in range(2):
             if matrix[row][col]:
-                turn_on(pin_map[row][col])
-            else:
                 turn_off(pin_map[row][col])
+            else:
+                turn_on(pin_map[row][col])
 
     
-
 # Display braille until hand is in range of ultrasonic sensor
-# words = getData()
-# while (ultrasonic.wait_for_in_range()):
-#     for word in words:
-#         for matrix in word: # words can have multiple braille character
-#             clear_pins()
-#             display_braille_matrix(matrix)
-#             time.sleep(3) # 3s wait bw each word
-
-
-turn_on(PIN1)
-time.sleep(5)
-turn_off(PIN1)
-  
-GPIO.cleanup()      
-
+words = getData()
+while (ultrasonic.wait_for_in_range()):
+    for word in words:
+        for matrix in word: # words can have multiple braille character
+            clear_pins()
+            display_braille_matrix(matrix)
+            time.sleep(3) # 3s wait bw each word
