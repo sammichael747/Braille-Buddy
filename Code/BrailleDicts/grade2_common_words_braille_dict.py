@@ -121,14 +121,6 @@ def commonWords_ToMatrix() :
             [True,True],
             [False,False]]
         ],
-    'here': [
-            [[False,False],
-            [False,True],
-            [False,False]],
-            [[True,False],
-            [True,True],
-            [False,False]]
-        ],
     'know': [
             [[False,False],
             [False,True],
