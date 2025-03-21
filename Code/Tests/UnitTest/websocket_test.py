@@ -12,7 +12,7 @@ sys.path.append(os.path.abspath(code_dir_sb_rpi))
 from app import send_to_bb_rpi 
 from send import send 
 
-DB_RPI_IP = "raspberrypi.local" 
+DB_RPI_IP = "localhost" # Run tests on local machine instead of different communicating device
 
 class Test_Webserver_Braille_Send(unittest.TestCase):          
     @patch("socket.socket")

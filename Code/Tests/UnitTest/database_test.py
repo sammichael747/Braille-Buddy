@@ -2,7 +2,7 @@ import unittest
 import time
 import requests as db_rq
 
-DB_RPI_IP = "raspberrypi.local"
+DB_RPI_IP = "localhost" # Changed to localhost for testing database application on local machine
 
 class TestDatabase(unittest.TestCase):
     def test_add_get_push_tests(self):
@@ -109,4 +109,8 @@ class TestDatabase(unittest.TestCase):
         time.sleep(1)
 
 if __name__ == "__main__":
-    unittest.main()
+    test_cases: TestDatabase = TestDatabase()
+    test_cases.test_add_get_push_tests()
+    test_cases.test_login_signup()
+    test_cases.test_change_password()
+    print("All tests passed")
