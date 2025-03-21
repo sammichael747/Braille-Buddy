@@ -4,8 +4,14 @@
 # Mac build files
 *.DS_Store*
 
-# Unnecessary binaries
+# Unnecessary binaries and program files
 *.bin*
+*.vscode/*
+
+# Images from camera pictures
+*.png
+*.jpg
+*.jpeg
 
 # Database files
 *.db*
@@ -26,5 +32,4 @@ instance/
 
 # Unnecessary files from javascript builds
 *.npm
-*.vscode/*
 */node_modules*
