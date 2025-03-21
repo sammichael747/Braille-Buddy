@@ -50,12 +50,11 @@ def boolean_matrix_conversion(chars, mode):
     """
     message = []
     if not mode:
-        message.append([[True, True], [True, True], [True, True]])
+        message.extend([[True, True], [True, True], [True, True]])
         message.append(convert_to_grd1_braille(chars))
+        return message
     else:
-        message.append(convert_to_braille(chars))
-    return message
-
+        return convert_to_braille(chars)
 @app.route('/upload', methods=['POST'])
 def file_upload():
     """
