@@ -16,6 +16,7 @@ cam = Picamera2()
 
 # Initialize sensehat
 sensehat = SenseHat()
+sensehat.clear()
 
 def get_button():
     return button
