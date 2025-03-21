@@ -22,7 +22,7 @@ class TestBrailleConversion(unittest.TestCase):
             print(f"Test Failed: test_single_letter\nExpected: {[expected_matrix]}\nGot: {convert_to_braille('a')}")
             raise e
 
-    def test_single_letter_t(self):
+    def test_single_letter_grd1_braille(self):
         """Test conversion of letter 't' to Braille matrix of convert_to_grd1_braille """
         expected_matrix = grd1_letter_charToMatrix()['t']
         try:

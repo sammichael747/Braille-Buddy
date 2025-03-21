@@ -9,10 +9,6 @@
     "firebase-admin": "^13.1.0",
     "sqlite3": "^5.1.7"
   },
-  "devDependencies": {
-    "jest": "^27.0.0",
-    "@testing-library/dom": "^12.0.0"
-  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },

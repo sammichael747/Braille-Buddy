@@ -14,9 +14,9 @@ from send import send
 
 DB_RPI_IP = "raspberrypi.local" 
 
-class Test_Scanner_Braille_Send(unittest.TestCase):          
+class Test_Webserver_Braille_Send(unittest.TestCase):          
     @patch("socket.socket")
-    def test_scanner_braille_send(self, socket):
+    def test_webserver_braille_send(self, socket):
         for i in range(5):
             if i == 0:
                 message = [[True, False], [True, False], [True, False]]
