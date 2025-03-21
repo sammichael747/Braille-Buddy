@@ -19,7 +19,7 @@ class TestButton(unittest.TestCase):
             file_path = capture_image()
 
         self.assertTrue(os.path.exists(file_path))
-        self.assertTrue(mock_capture_image.caled_once)
+        self.assertTrue(mock_capture.caled_once)
 
     @patch.object(main, "capture_image")  # Mock capture_image
     @patch("main.Button.is_pressed", new_callable=MagicMock)
