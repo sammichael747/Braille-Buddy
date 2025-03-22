@@ -8,7 +8,7 @@ ___
 2. **Give rough breakdown of hours spent on 1-3 of the following:***
    (meetings, information gathering, design, research, brainstorming, evaluating options, prototyping options, writing/documenting, refactoring, testing, software implementation, hardware implementation)
    1. meetings ~ 1hr
-   2. Preparing unit tests for demo _4hrs
+   2. Preparing unit tests for demo ~ 4hrs
    3. Work on scanning and extracting text from an image ~ 2hrs
    4. Wiring and improving braille board circuitry, ~ 3hrs
 4. ***What did you accomplish this week?***
