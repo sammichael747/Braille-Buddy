@@ -4,11 +4,11 @@ import { formatDate, firebaseConnect, sqlConnect, openDatabases, emailTransporte
 export class AccountService {
 
     db;             // SQLite Database
-    serviceEmail;   // Email used to send notifications
     fb;             // Firebase Real Time Database
     fbApp;          // Firebase App
     regex;          // Basic password and email regex
     transporter;    // Email transporter
+    serviceEmail;   // Email used to send notifications
 
     constructor() {
         this.db = sqlConnect();
@@ -54,22 +54,10 @@ export class AccountService {
                 } else {
                     // Store in SQL database
                     result = await this.addNewAccountToDatabase(email, password);
-                    if (result.status) {
-                        const mail = {
-                            from: `"The BrailleBuddy Team" <${this.serviceEmail}>`,
-                            to: email,
-                            subject: 'BrailleBuddy Account Created',
-                            text: 'Your account has been created successfully'
-                        };
-                        this.transporter.sendMail(mail, (err, info) => {
-                            if (err) {
-                                result.error = `An error occurred when sending email: ${err}`;
-                                result.status = false;
-                                console.error(result.error);
-                            } else {
-                                console.log(`Email sent: ${info.response}`);
-                        }});
-                    }
+                    const subject = 'BrailleBuddy Account Created';
+                    const message = 'Your account has been created successfully. Thank you for registering with BrailleBuddy. We hope you enjoy using our device!';
+                    // Send email notification to user
+                    await this.sendEmailNotification(email, subject, message);
                 }
             } else {
                 result.message = 'Email is in use';
@@ -81,6 +69,25 @@ export class AccountService {
             console.error(message);
         }
         return result;
+    }
+
+    // Function that send email notification to user
+    async sendEmailNotification(email, subject, message) {
+        const mail = {
+            from: `"The BrailleBuddy Team" <${this.serviceEmail}>`,
+            to: email,
+            subject: subject,
+            text: message
+        };
+        // Send email using the transporter
+        this.transporter.sendMail(mail, (err, info) => {
+            if (err) {
+                result.error = `An error occurred when sending email: ${err}`;
+                result.status = false;
+                console.error(result.error);
+            } else {
+                console.log(`Email sent: ${info.response}`);
+        }});
     }
 
     // Function that allows users to login into the BrailleBuddy system
