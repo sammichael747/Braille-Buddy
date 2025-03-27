@@ -18,6 +18,7 @@
 
 # Database configuration files
 */database-app-config.json*
+*/email-config.json*
 
 # Unnecessary git files that can be added
 *.git
