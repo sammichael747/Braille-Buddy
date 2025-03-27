@@ -1,6 +1,16 @@
 import fs from 'fs';
 import sqlite3 from 'sqlite3';
 import admin from 'firebase-admin';
+import mailer from 'nodemailer';
+
+// Initialize email transporter for email notifications
+export function emailTransporter() {
+    // Extract email configuration from JSON stored locally
+    const emailConfig = JSON.parse(fs.readFileSync('email-config.json', 'utf8'));
+    // Create email transporter
+    const transporter = mailer.createTransport(emailConfig);
+    return { transporter: transporter, serviceEmail: emailConfig.auth.user };
+}
 
 // Initialize firebase real time database connection
 export function firebaseConnect() {

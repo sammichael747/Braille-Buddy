@@ -1,22 +1,27 @@
-import { formatDate, firebaseConnect, sqlConnect, openDatabases } from '../utils/commonUtils.js';
+import { formatDate, firebaseConnect, sqlConnect, openDatabases, emailTransporter } from '../utils/commonUtils.js';
 
 
 export class AccountService {
 
-    db;     // SQLite Database
-    fb;     // Firebase Real Time Database
-    fbApp;  // Firebase App
-    regex;  // Basic password and email regex
+    db;             // SQLite Database
+    serviceEmail;   // Email used to send notifications
+    fb;             // Firebase Real Time Database
+    fbApp;          // Firebase App
+    regex;          // Basic password and email regex
+    transporter;    // Email transporter
 
     constructor() {
         this.db = sqlConnect();
         const firebaseConn = firebaseConnect();
+        const emailConn = emailTransporter();
         this.fb = firebaseConn.db;
         this.fbApp = firebaseConn.app;
         this.regex = {
             email: /^([a-z\d\.-]+)@([a-z\d-]+\.)+[a-z]{2,}$/i,
             password: /^([\w\S]{8,24})/,
         };
+        this.serviceEmail = emailConn.serviceEmail;
+        this.transporter = emailConn.transporter;
     }
 
     // Function that creates a user and stores information into cloud real time database and SQL database
@@ -49,6 +54,22 @@ export class AccountService {
                 } else {
                     // Store in SQL database
                     result = await this.addNewAccountToDatabase(email, password);
+                    if (result.status) {
+                        const mail = {
+                            from: `"The BrailleBuddy Team" <${this.serviceEmail}>`,
+                            to: email,
+                            subject: 'BrailleBuddy Account Created',
+                            text: 'Your account has been created successfully'
+                        };
+                        this.transporter.sendMail(mail, (err, info) => {
+                            if (err) {
+                                result.error = `An error occurred when sending email: ${err}`;
+                                result.status = false;
+                                console.error(result.error);
+                            } else {
+                                console.log(`Email sent: ${info.response}`);
+                        }});
+                    }
                 }
             } else {
                 result.message = 'Email is in use';
