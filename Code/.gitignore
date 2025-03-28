@@ -8,11 +8,6 @@
 *.bin*
 *.vscode/*
 
-# Images from camera pictures
-*.png
-*.jpg
-*.jpeg
-
 # Database files
 *.db*
 
