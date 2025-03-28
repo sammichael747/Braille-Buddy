@@ -95,7 +95,9 @@ def run():
                     last_press_time = current_time
                     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
                     image_out_location = f"images/image_{timestamp}.jpg"
+                    sensehat.clear((255,255,255))
                     file_path = capture_image(image_out_location)
+                    sensehat.clear((0,0,0))
                     # Process the image
                     original, processed = process_image(file_path)
                     print("file path : ", file_path)
@@ -118,7 +120,7 @@ def run():
                     print("Braille Translation:")
                     for word in braille_output:
                        print(word)
-                    send(braille_output)
+                    # send(braille_output)
         except IOError as e:
             print(f"Error: Button failure detected - {e}")
 
