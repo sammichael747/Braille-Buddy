@@ -12,7 +12,7 @@ ___
    2. Researching - 1 hour
 4. ***What did you accomplish this week?*** 
   - Fully implemented database application with email notifications and extra security
-  - Assisted team with refactoring codebase by implementing classes and removing functions that other team members added (Global variables and getters that returned the values of these global variables for some odd reason)
+  - Assisted team with refactoring codebase by implementing classes and removing functions that other team members added for pure testing
 4. ***How do you feel about your progress?*** 
   - I feel that everything I wanted to do for the week was complete. THe database API application is fully complete and and ready for the final demo
 5. ***What are you planning to do next week***
