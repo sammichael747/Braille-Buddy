@@ -1,6 +1,58 @@
 
 def grd1_num_charToMatrix():
     return {
+    """
+    '0': [
+            [False,True],
+            [True,True],
+            [False,False]
+        ],
+    '1': [
+            [True,False],
+            [False,False],
+            [False,False]
+        ],
+    '2': [
+            [True,False],
+            [True,False],
+            [False,False]
+        ],
+    '3': [
+            [True,True],
+            [False,False],
+            [False,False]
+        ],
+    '4': [
+            [True,True],
+            [False,True],
+            [False,False]
+        ],
+    '5': [
+            [True,False],
+            [False,True],
+            [False,False]
+        ],
+    '6': [
+            [True,True],
+            [True,False],
+            [False,False]
+        ],
+    '7': [
+            [True,True],
+            [True,True],
+            [False,False]
+        ],
+    '8': [
+            [True,False],
+            [True,True],
+            [False,False]
+        ],
+    '9': [
+            [False,True],
+            [True,False],
+            [False,False]
+        ]
+    """
     '0': [
             [True,False],
             [False,True],
@@ -361,6 +413,7 @@ def grd1_letter_charToMatrix():
             [False,True],
             [True,True]]
         ],
+        """
     '#': [
             [[False,True],
             [False,True],
@@ -369,6 +422,12 @@ def grd1_letter_charToMatrix():
             [False,True],
             [False,True]]
         ],
+        """
+    '#': [ 
+            [False,True],
+            [False,True],
+            [True,True]
+         ],
     '&': [
             [[False,True],
             [False,False],

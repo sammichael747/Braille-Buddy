@@ -13,10 +13,10 @@ app = Flask(__name__)
 
 app.secret_key = os.urandom(8)
 
-BB_RPI_IP = "raspberrypi.local" 
+BB_RPI_IP = "localhost" 
 BB_RPI_PORT = 6000 
 
-DB_RPI_IP = "raspberrypi.local" 
+DB_RPI_IP = "localhost" 
 
 def send_to_bb_rpi(message):
     """
@@ -50,11 +50,12 @@ def boolean_matrix_conversion(chars, mode):
     """
     message = []
     if not mode:
-        message.extend([[True, True], [True, True], [True, True]])
+        message.extend([[[True, True], [True, True], [True, True]]])
         message.append(convert_to_grd1_braille(chars))
         return message
     else:
         return convert_to_braille(chars)
+
 @app.route('/upload', methods=['POST'])
 def file_upload():
     """
