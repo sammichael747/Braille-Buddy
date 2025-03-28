@@ -32,20 +32,20 @@ export class DataService {
                 const insertValues = [email, score, timeToComplete, currentDate]
                 result = await crudQuery(this.db, QUERIES.INSERT_TEST_RESULT_QUERY, insertValues);
                 if (result.status) {
-                    console.log(`[DATA SERVICE]: Successfully added test result for ${email}`);
+                    console.log(`[DATA ADD TEST SERVICE]: Successfully added test result for ${email}`);
                     const subject = `BrailleBuddy Test Completed on ${currentDate}`;
                     const message = 'Your account has successfully completed a test on the BrailleBuddy plaform.\n\n' + `You received a score of ${score}.\n\nYou completed the test in ${timeToComplete}.\n\n` + 'Thank you for using BrailleBuddy!';
                     // Send email notification to user
                     await sendEmailNotification(this.transporter, this.serviceEmail, email, subject, message);
                 } else {
-                    console.error(`[DATA SERVICE]: Failed to add test result for ${email}`);
+                    console.error(`[DATA ADD TEST SERVICE]: Failed to add test result for ${email}`);
                 }
             } else {
-                console.error('[DATA SERVICE]: Email is not valid');
+                console.error('[DATA ADD TEST SERVICE]: Email is not valid');
             }
         } catch (err) {
             result = false;
-            console.error(`[DATA SERVICE]: An error has occured when adding test results: ${err}`);
+            console.error(`[DATA ADD TEST SERVICE]: An error has occured when adding test results: ${err}`);
         }
         return result;
     }
@@ -57,7 +57,7 @@ export class DataService {
             // Check if email exists
             const emailExists = await this.findUserInDB(email);
             if (!emailExists) {
-                console.error('[DATA SERVICE]: Email does not exist');
+                console.error('[DATA PUSH TO CLOUD SERVICE]: Email does not exist');
                 return false;
             }
             const rows = await getValueFromQuery(this.db, QUERIES.FIND_TEST_VALUES_QUERY, [email])
@@ -108,12 +108,12 @@ export class DataService {
             // Add updates map to entries pointed by the reference
             if (Object.keys(updates).length > 0) {
                 await ref.update(updates);
-                console.log(`[DATA SERVICE]: Added ${Object.keys(updates).length} new entries to Firebase`);
+                console.log(`[DATA PUSH TO CLOUD SERVICE]: Added ${Object.keys(updates).length} new entries to Firebase`);
             } else {
-                console.log('[DATA SERVICE]: No new entries to add to Firebase');
+                console.log('[DATA PUSH TO CLOUD SERVICE]: No new entries to add to Firebase');
             }
         } catch (err) {
-            console.error(`[DATA SERVICE]: Error during data transfer: ${err}`);
+            console.error(`[DATA PUSH TO CLOUD SERVICE]: Error during data transfer: ${err}`);
             return false;
         }
         return true;
@@ -125,12 +125,13 @@ export class DataService {
         try {
             const status = await this.findUserInDB(email);
             if (!status) {
-                console.error('[DATA SERVICE]: Email does not exist');
+                console.error('[DATA GET RESULTS SERVICE]: Email does not exist');
                 return [];
             }
             result = await getValueFromQuery(this.db, QUERIES.SELECT_TOP_TEN_SCORES_QUERY, [email]);
+            console.log('[DATA GET RESULTS SERVICE]: Results have been successfully retrieved')
         } catch (err) {
-            console.error(`[DATA SERVICE]: An error has occured when getting test results: ${err}`);
+            console.error(`[DATA GET RESULTS SERVICE]: An error has occured when getting test results: ${err}`);
             result = [];
         }
         return result;

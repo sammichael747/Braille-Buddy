@@ -12,5 +12,5 @@ app.use('/account', accountRouter);
 app.use('/data', dataRouter);
 
 app.listen(10000, () => {
-    console.log('App is listening on port 10000')
+    console.log('[APP ENTRYPOINT]: App is listening on port 10000')
 })

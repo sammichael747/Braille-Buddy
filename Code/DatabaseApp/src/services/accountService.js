@@ -34,12 +34,12 @@ export class AccountService {
         // Check if email and password complies with regex
         if (!this.regex.email.test(email)) {
             result.message = 'Invalid email';
-            console.error(result.message);
+            console.error(`[ACCOUNT CREATE USER SERVICE]: ${result.message}`);
             return result;
         }
         else if (!this.regex.password.test(password)) {
             result.message = 'Invalid password';
-            console.error(result.message);
+            console.error(`[ACCOUNT CREATE USER SERVICE]: ${result.message}`);
             return result;
         }
         try {
@@ -59,15 +59,16 @@ export class AccountService {
                     const message = 'Your account has been created successfully.\n\nThank you for registering with BrailleBuddy.\n\nWe hope you enjoy using our device!';
                     // Send email notification to user
                     await sendEmailNotification(this.transporter, this.serviceEmail, email, subject, message);
+                    console.log(`[ACCOUNT CREATE USER SERVICE]: ${result.message}`)
                 }
             } else {
                 result.message = 'Email is in use';
-                console.error(result.message);
+                console.error(`[ACCOUNT CREATE USER SERVICE]: ${result.message}`);
             }
         } catch (err) {
             message = `There was an error when creating the user: ${err}`;
             result = { status: false, message: message };
-            console.error(message);
+            console.error(`[ACCOUNT CREATE USER SERVICE]: ${message}`);
         }
         return result;
     }
@@ -102,15 +103,15 @@ export class AccountService {
                 const message = 'Your account has been logged into.\n\nIf this was not you, please contact us immediately.';
                 // Send email notification to user
                 await sendEmailNotification(this.transporter, this.serviceEmail, email, subject, message);
-                console.log('[ACCOUNT SERVICE]: User has successfully logged in');
+                console.log('[ACCOUNT LOGIN SERVICE]: User has successfully logged in');
             } else {
                 result.message = 'Email or password is invalid';
-                console.error(`[ACCOUNT SERVICE]: ${result.message}`);
+                console.error(`[ACCOUNT LOGIN SERVICE]: ${result.message}`);
             }
         } catch (err) {
             result.message = `There was an error when logging in: ${err}`;
             result.status = false;
-            console.error(`[ACCOUNT SERVICE]: ${result.message}`);
+            console.error(`[ACCOUNT LOGIN SERVICE]: ${result.message}`);
         }
         return result;
     }
@@ -125,13 +126,13 @@ export class AccountService {
         // Check if new password complies with regex
         if (!this.regex.password.test(newPassword)) {
             result.message = 'Invalid password';
-            console.error(`[ACCOUNT SERVICE]: ${result.message}`);
+            console.error(`[ACCOUNT CHANGE PASSWORD SERVICE]: ${result.message}`);
             return result;
         }
         // Check if new password and old password are the same
         if (newPassword == password) {
             result.message = 'New and old passwords are identical';
-            console.error(`[ACCOUNT SERVICE]: ${result.message}`);
+            console.error(`[ACCOUNT CHANGE PASSWORD SERVICE]: ${result.message}`);
             return result;
         }
         try {
@@ -141,15 +142,15 @@ export class AccountService {
             if (isSQLValid) {
                 await this.updatePasswordFirebase(email, newPassword);
                 result = await this.updatePasswordSQL(email, newPassword); 
-                console.log(result.message);
+                console.log(`[ACCOUNT CHANGE PASSWORD SERVICE]: ${result.message}`);
             } else {
                 result.message = 'Email or password is incorrect';
-                console.error(`[ACCOUNT SERVICE]: ${result.message}`);
+                console.error(`[ACCOUNT CHANGE PASSWORD SERVICE]: ${result.message}`);
             }
         } catch (err) {
             result.message = `There was an error when changing password: ${err}`
             result.status = false
-            console.error(`[ACCOUNT SERVICE]: ${result.message}`);
+            console.error(`[ACCOUNT CHANGE PASSWORD SERVICE]: ${result.message}`);
         }
         return result;
     }
