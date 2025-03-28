@@ -14,7 +14,7 @@ ___
   - Fully implemented database application with email notifications and extra security
   - Assisted team with refactoring codebase by implementing classes and removing functions that other team members added for pure testing
 4. ***How do you feel about your progress?*** 
-  - I feel that everything I wanted to do for the week was complete. THe database API application is fully complete and and ready for the final demo
+  - I feel that everything I wanted to do for the week was complete. The database API application is fully complete and and ready for the final demo
 5. ***What are you planning to do next week***
   - Assist team members with connecting components with each other and facilitating proper components with 
 6. ***Is anything blocking you that you need from others?***
