@@ -1,24 +1,30 @@
+import sys
+import os
+from sense_hat import SenseHat
+from time import sleep, time
+from datetime import datetime
+from gpiozero import LED, Button
+from picamera2 import Picamera2
+from braille_to_txt import convert_to_braille
+from send import send
 import cv2
 import pytesseract
-import time
-from gpiozero import LED, Button
 from PIL import Image
-from sense_hat import SenseHat
-from braille_to_txt import convert_to_braille, convert_to_grd1_braille
 import numpy as np
 import subprocess
-import os
 import socket
 import pickle
 
 BB_RPI_IP = "localhost" # Change to "localhost" for testing on local machine
-BB_RPI_PORT = 6000 
-
-sensehat = SenseHat()
-sensehat.clear()
+BB_RPI_PORT = 6000
 
 # Initialize button
-button = Button(18)
+button = Button(25)
+# Initialize sensehat
+sensehat = SenseHat()
+sensehat.clear()
+# Initialize camera
+# cam = Picamera2()
 
 def send(message):
     """
@@ -35,25 +41,8 @@ def send(message):
 
     sb_rpi_socket.close()
 
-def capture_image(output_file="capture.jpg"):
-    """
-    Capture an image using libcamera-still command line tool
-    """
-    # Use libcamera-still to capture an image
-    subprocess.run([
-        "libcamera-still", 
-        "-o", output_file,
-        "--width", "1640",
-        "--height", "1232",
-        "--nopreview"
-    ])
-    
-    return output_file
-
 def process_image(image_path):
-    """
-    Process the image for better OCR results
-    """
+    # Process the image for better OCR results
     # Load the image
     img = cv2.imread(image_path)
     
@@ -66,63 +55,72 @@ def process_image(image_path):
     return img, thresh
 
 def extract_text(image):
-    """
-    Extract text from the processed image using pytesseract
-    """
-    # Extract text using pytesseract
+    # Extract text from the processed image using pytesseract
     text = pytesseract.image_to_string(image)
     return text
 
-if __name__ == "__main__":
-    print("Press Enter to capture an image and extract text")
-    sensehat.clear(0,0,0)
-    try:
-        while True:
-            button.wait_for_press()
-            
-            # Capture an image
-            sensehat.clear(255, 255, 255)
-            image_path = capture_image()
-            time.sleep(3)
-            print(f"Image captured: {image_path}")
-            sensehat.clear(0, 0, 0)
-            
-            # Process the image
-            original, processed = process_image(image_path)
-            
-            # Save processed image for debugging
-            processed_path = "processed_" + os.path.basename(image_path)
-            cv2.imwrite(processed_path, processed)
-            print(f"Processed image saved as: {processed_path}")
-            
-            # Extract text
-            text = extract_text(processed)
-            
-            # Print the extracted text
-            print("\n--- Extracted Text ---")
-            print(text)
-            print("---------------------\n")
-            braille_text = convert_to_braille(text)
-            print(braille_text)
-            send(braille_text)
-            """
-            # Display images (if you have a display connected)
-            # This will only work if you're running the script with a display
-            try:
-                cv2.imshow("Original", original)
-                cv2.imshow("Processed", processed)
-                cv2.waitKey(0)
-                cv2.destroyAllWindows()
-            except:
-                print("Cannot display images. Continue without display.")
-            """
-                
-    except KeyboardInterrupt:
-        print("\nExiting...")
-    finally:
-        # Clean up temporary files
+def capture_image(output_file="capture.jpg"):
+    """Capture an image using libcamera-still command line tool"""
+    # Use libcamera-still to capture an image
+    subprocess.run([
+        "libcamera-still", 
+        "-o", output_file,
+        "--width", "1640",
+        "--height", "1232",
+        "--nopreview"
+    ])
+    
+    return output_file
+   
+def run():
+    
+    print("Wait for user to press button to capture image...")
+    last_press_time = 0  # Timestamp to handle debounce
+    debounce_time = 0.5  # 500ms debounce threshold
+    
+    if not os.path.exists("images"):
+         os.makedirs("images")
+         print("Images directory created.")
+
+    if not os.path.exists("processed_images"):
+         os.makedirs("images")
+         print("Images directory created.")
+
+    while True:
         try:
-            os.remove("capture.jpg")
-            os.remove("processed_capture.jpg")
-        except:
-            pass
+            if button.is_pressed:
+                print("Button Press Detected")
+                current_time = time()
+                if current_time - last_press_time > debounce_time:  # Debounce check
+                    last_press_time = current_time
+                    timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+                    image_out_location = f"images/image_{timestamp}.jpg"
+                    file_path = capture_image(image_out_location)
+                    # Process the image
+                    original, processed = process_image(file_path)
+                    print("file path : ", file_path)
+                    print("processed : ", processed)
+
+                    # Save processed image for debugging
+                    processed_path = "processed_" + file_path
+                    cv2.imwrite(processed_path, processed)
+                    print(f"Processed image saved as: {processed_path}")
+                    
+                    # Extract text
+                    text = extract_text(processed)
+                    
+                    # Print the extracted text
+                    print("\n--- Extracted Text ---")
+                    print(text)
+                    print("---------------------\n")
+            
+                    braille_output = convert_to_braille(text)
+                    print("Braille Translation:")
+                    for word in braille_output:
+                       print(word)
+                    send(braille_output)
+        except IOError as e:
+            print(f"Error: Button failure detected - {e}")
+
+if __name__ == "__main__":
+    run()
