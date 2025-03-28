@@ -18,7 +18,7 @@ export class DataHandler {
             // Run program to add test results to local SQL database
             const result = await this.dataService.addTestResult(email, score, duration);
             // Check if successful and return corresponding code and message
-            if (result) {
+            if (result.status) {
                 return response.status(200).json({code: 200, message: 'Added values to database'});
             } else {
                 return response.status(400).json({code: 400, message: 'Failed to add values to database'});
@@ -38,7 +38,7 @@ export class DataHandler {
             // Run program to get test results stored in local database
             const result = await this.dataService.getTestResults(email);
             // Check if successful and return corresponding code and message
-            if (result) {
+            if (result.length > 0) {
                 return response.status(200).json({code: 200, message: 'Retrieved values from database', data: result});
             } else {
                 return response.status(400).json({code: 400, message: 'Failed to retrieve values from database'});
