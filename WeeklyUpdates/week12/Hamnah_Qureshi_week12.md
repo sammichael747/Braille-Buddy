@@ -1,7 +1,7 @@
 ## Weekly Individual Project Update Report
 ### Group number: L1-G3
 ### Student name: Hamnah Qureshi
-### Week: 12 (March 14, 2025 - March 21, 2025)
+### Week: 12 (March 21, 2025 - March 28, 2025)
 ___
 1. **How many hours did you spend on the project this week? (0-10)**  4 hours
    
