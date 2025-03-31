@@ -13,7 +13,7 @@
 Braille Buddy is a dual mode, real-time text-to-Braille converter. The Braille Buddy is composed of a Braille Board and Scanner Board subsystems. The Braille Board subsystem consists of a board with a layout of 2-by-3 pins connected to solenoids that raise and drop when a signal is sent to it. This rising and dropping of pins will form the translated Braille letters. The Scanner Board subsystem consists of a frame with a button on the bottom right of the frame, and a RPI’s LED matrix and camera hovering centrally over the frame. Once the user pushes the button to take a picture, the camera snaps a picture of the document which is then passed through a image-to-text ML algorithm that will then be converted to Braille and outputted on the Braille Board. The Braille Buddy's GUI interface enables users to upload files from their local computer and translate those to Braille in addition to taking images of physical documents they have via the Scanner Board. As mentionned above, the Braille Buddy is a dual-mode device, meaning that users can both read Braille and learn Braille. There is a learning mode where users can take tests composed of 10 questions, where a letter will be displayed on the Braille Board and the user must type in the correct letter into the GUI. All the user’s test scores are then saved into the database so that users can see their learning progression over time.  
 
 ## Working Directory
-### [Database](Code/DatabaseApp)
+### [The Database](Code/DatabaseApp)
 This directory contains the Node.JS/Express.JS application that provides connections to the Database and cloud server. The database application is an API that allows 
 authenticated users to perform CRUD operations on both the local SQLite database and the cloud Firebase real-time database. This database application is also responsible for 
 sending out email notifications.
@@ -33,7 +33,11 @@ sending out email notifications.
     - Braille Board + it's RPI and circuitry 
     - All RPIs be conntected to the same network 
     
-### Database...
+### Database
+1. Install Initial requirements from [this section](#the-database)
+2. cd to the directory in the terminal: **cd Code/DatabaseApp**
+3. Run **npm install** or **npm ci** to install dependencies (Only need to do this once)
+4. Run **npm start** to begin program
 
 ### Scanner Board
 1. Open a terminal
