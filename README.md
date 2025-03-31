@@ -49,9 +49,15 @@ sending out email notifications.
     
 ### Database
 1. Install Initial requirements from [this section](#the-database)
-2. cd to the directory in the terminal: **cd Code/DatabaseApp**
-3. Run **npm install** or **npm ci** to install dependencies (Only need to do this once)
-4. Run **npm start** to begin program
+2. cd to the directory in the terminal:
+   ```
+   cd Code/DatabaseApp
+   ```
+3. Run ```npm install``` or ```npm ci``` to install dependencies (Only need to do this once)
+4. To begin the program, run:
+    ```
+    npm start
+    ```
 
 ### Scanner Board
 1. Open a terminal
