@@ -18,7 +18,7 @@ This directory contains the Node.JS/Express.JS application that provides connect
 authenticated users to perform CRUD operations on both the local SQLite database and the cloud Firebase real-time database. This database application is also responsible for 
 sending out email notifications.
 
-#### Initialization Requirements
+#### Initial Requirements
 1. To run the database application on an RPI or any machine, the user must install Node and npm on their local device. Instructions can be found here: [JavaScript Installation Instructions](https://www.w3schools.com/nodejs/nodejs_raspberrypi.asp)
 2. SQLite must also be installed on the local device in order to allow users to store their data locally. Instructions can be found here: [SQLite Installation Instructions](https://pimylifeup.com/raspberry-pi-sqlite/)
 3. A Firebase Cloud Real-time database must also be used to store and back up user data on the cloud. Instructions to set up can be found here: [Firebase Setup For JavaScript](https://firebase.google.com/docs/database/web/start)
@@ -55,6 +55,14 @@ This directory contains dictionaries that are used to convert the characters to 
     - All libraires needed are installed
 #### IMPORTANT NOTE: When running, make sure the IPs are properly configured. If running all programs on the same device, then make variables that represent the devices' IPs to localhost. If running on different devices, then change the variable that represents the corresponding device IP to the proper IP of that device.
 
+#### To install python libraries:
+```bash
+cd Code
+python -m venv <venv-name>
+source <venv-name>/bin/activate
+pip install -r requirements.txt
+```
+
 ### WebServer
 1. Open a terminal
 2. Type the following command in the terminal: ```cd Code/WebServer```
@@ -66,7 +74,7 @@ This directory contains dictionaries that are used to convert the characters to 
 3. Run the braille board program by doing ```python3 braille_rpi.py```
     
 ### Database
-1. Install Initial requirements from [this section](#the-database)
+1. Install and set up initial requirements from [this section](#the-database)
 2. cd to the directory in the terminal:
    ```
    cd Code/DatabaseApp
