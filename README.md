@@ -35,6 +35,11 @@ pins to display the translated braille on the braille board.
 ### [The Scanner Board](Code/ScannerBoardRPI)
 This directory contains the code that runs on the Scanner Board's RPI. This includes the main.py script which maps the GPIO pin to the button and initializes the Sensehat's LED matrix and camera to take an image upon the button press detected. It will save the image using the timestamp as part of the filename in the **/images** directory. This image will then be processed (turned to grayscale) and saved in the **/processed_images** directory. The processed image will then be passed through an image-to-text ML algorithm that will extract the text from the image. This text will then be passed through the braille-to-text algorithm from the **braille_to_txt.py** script. Lastly, the braille matrices will then be sent to the Braille Board througth a WebSocket connection. 
 
+### [Tests](Code/Tests)
+This directory contains both the [unit tests](Code/Tests/UnitTest) and [end-to-end tests](Code/Tests/EndToEndTest) that were performed for the 2 demos in front of the TA.
+The unit tests directory contains the unit tests performed by the team to test both the software and hardware implementations and components to ensure that the system is able to 
+operate as separate components. The end-to-end demo tests the communication protocols that were implemented for the system and tests how different components are able to communicate
+with each other using different protocols (TCP, HTTP, etc).
 
 ## Instructions on How to Start Up the System
 ### Requirements
