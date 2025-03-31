@@ -32,6 +32,10 @@ HTTP protocals to the webserver that then send what is needed to the braille boa
 This directory contains the braille board program. It first receives the braille from the webserver RPI and scannerboard RPI. It than communicates with the braille board via GPIO 
 pins to display the translated braille on the braille board.
 
+### [The Scanner Board](Code/ScannerBoardRPI)
+This directory contains the code that runs on the Scanner Board's RPI. This includes the main.py script which maps the GPIO pin to the button and initializes the Sensehat's LED matrix and camera to take an image upon the button press detected. It will save the image using the timestamp as part of the filename in the **/images** directory. This image will then be processed (turned to grayscale) and saved in the **/processed_images** directory. The processed image will then be passed through an image-to-text ML algorithm that will extract the text from the image. This text will then be passed through the braille-to-text algorithm from the **braille_to_txt.py** script. Lastly, the braille matrices will then be sent to the Braille Board througth a WebSocket connection. 
+
+
 ## Instructions on How to Start Up the System
 ### Requirements
     - 4 RPIs
@@ -66,8 +70,6 @@ pins to display the translated braille on the braille board.
     ```
 
 ### Scanner Board
-This directory contains the code that runs on the Scanner Board's RPI. This includes the main.py script which maps the GPIO pin to the button and initializes the Sensehat's LED matrix and camera to take an image upon the button press detected. It will save the image using the timestamp as part of the filename in the **/images** directory. This image will then be processed (turned to grayscale) and saved in the **/processed_images** directory. The processed image will then be passed through an image-to-text ML algorithm that will extract the text from the image. This text will then be passed through the braille-to-text algorithm from the **braille_to_txt.py** script. Lastly, the braille matrices will then be sent to the Braille Board througth a WebSocket connection. 
-#### How to Run
 1. Open a terminal
 2. Type the following command in the terminal: **cd Code/ScannerBoardRPI**
 3. Type the following to run the main script that will allow the user to take images of their document via
