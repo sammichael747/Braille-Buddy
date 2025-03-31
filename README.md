@@ -35,7 +35,7 @@ sending out email notifications.
     - Database RPI
     - All RPIs be conntected to the same network 
     - All libraires needed are installed
-#### IMPORTANT NOTE: When running make sure the ips are properly configured. If running all programs on same device then make change all IPS are connected to localhost. If running on different devices then change the variable that represents the corresponding device IP to the proper IP of the device.
+#### IMPORTANT NOTE: When running make sure the IPs are properly configured. If running all programs on the same device then make varaibles that represent the devices IPs to localhost. If running on different devices then change the variable that represents the corresponding device IP to the proper IP of that device.
 
 ## WebServer
 1. Open a terminal
