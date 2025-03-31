@@ -2,11 +2,11 @@
 ### Group L1-G3
 ### SYSC 3010 
 ### Team Members
-#### Dania Mahmoud 
-#### Joseph Marques
-#### Sam Michael 
-#### Hamnah Qureshi 
-#### Varrahan Uthayan 
+- Dania Mahmoud 
+- Joseph Marques
+- Sam Michael 
+- Hamnah Qureshi 
+- Varrahan Uthayan 
 ### TA: Albert Lin 
 
 ## What is the Braille Buddy?
@@ -26,6 +26,12 @@ Braille Buddy is a dual mode, real-time text-to-Braille converter. The Braille B
 2. Type the following command in the terminal: **cd Code/ScannerBoardRPI**
 3. Type the following to run the main script that will allow the user to take images of their document via
    the push button: **python3 main.py**
+
+### Braille Board
+1. Open a terminal
+2. Type the following command in the terminal: **cd Code/BrailleBoardRPI**
+3. Type the following to run the main script that will allow the user to read braille: **python3 braille_rpi.py.py**
+
 
 The user may now press the push button to snap a picture of their document placed in the scanner board.
 This will trigger the image-to-text algorithm that will then be translated to Braille and sent 
