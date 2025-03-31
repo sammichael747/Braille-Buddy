@@ -28,10 +28,24 @@ sending out email notifications.
 
 ## Instructions on How to Start Up the System
 ### Requirements
-    - 5 RPIs
+    - 4 RPIs
     - Scanner Board + it's RPI and circuitry
     - Braille Board + it's RPI and circuitry 
+    - WebServer RPI
+    - Database RPI
     - All RPIs be conntected to the same network 
+    - All libraires needed are installed
+#### IMPORTANT NOTE: When running make sure the ips are properly configured. If running all programs on same device then make change all IPS are connected to localhost. If running on different devices then change the variable that represents the corresponding device IP to the proper IP of the device.
+
+## WebServer
+1. Open a terminal
+2. Type the following command in the terminal: **cd Code/WebServer**
+3. Run the webserver by doing **python3 app.py**
+
+## BrailleBoard
+1. Open a terminal
+2. Type the following command in the terminal: **cd Code/BrailleBoardRPI**
+3. Run the braille board program by doing **python3 braille_rpi.py**
     
 ### Database
 1. Install Initial requirements from [this section](#the-database)
@@ -44,12 +58,6 @@ sending out email notifications.
 2. Type the following command in the terminal: **cd Code/ScannerBoardRPI**
 3. Type the following to run the main script that will allow the user to take images of their document via
    the push button: **python3 main.py**
-
-### Braille Board
-1. Open a terminal
-2. Type the following command in the terminal: **cd Code/BrailleBoardRPI**
-3. Type the following to run the main script that will allow the user to read braille: **python3 braille_rpi.py.py**
-
 
 The user may now press the push button to snap a picture of their document placed in the scanner board.
 This will trigger the image-to-text algorithm that will then be translated to Braille and sent 
