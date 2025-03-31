@@ -41,8 +41,8 @@ The unit tests directory contains the unit tests performed by the team to test b
 operate as separate components. The end-to-end demo tests the communication protocols that were implemented for the system and tests how different components are able to communicate
 with each other using different protocols (TCP, HTTP, etc).
 
-### [Braille Dics](Code/BrailleDicts)
-This directory contains dictionaries that are used to convert the characters to a 2 x 3 Boolean matrix.
+### [Braille Dicts](Code/BrailleDicts)
+This directory contains dictionaries that are used to convert the characters to a 2 x 3 Boolean matrix. This includes Grade 1 and Grade 2 text-to-Braille conversion, in addition to affix and shortform words present in modern day Braille literacy.
 
 ## Instructions on How to Start Up the System
 ### Requirements
