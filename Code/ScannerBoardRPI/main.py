@@ -120,7 +120,7 @@ def run():
                     print("Braille Translation:")
                     for word in braille_output:
                        print(word)
-                    # send(braille_output)
+                    send(braille_output)
         except IOError as e:
             print(f"Error: Button failure detected - {e}")
 
