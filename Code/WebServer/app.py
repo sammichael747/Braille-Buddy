@@ -44,8 +44,8 @@ def braille_test_data():
 
 def boolean_matrix_conversion(chars, mode):
     """
-    Algorithm to convert the character list to braille (2 by 3 boolean matrix) 
-    The first append "[True, True, True],[True, True, True]" indicates that we are in learning mode
+    Algorithm to convert the character list to braille (3 by 2 boolean matrix) 
+    The first append "[True, True], [True,True], [True, True]" indicates that we are in learning mode
     Mode "0" indicates learning mode and mode "1" indicates reading mode
     """
     message = []
@@ -211,5 +211,19 @@ def settings():
 
     return render_template('settings.html', email = session["email"], password = "*" * len(session["password"]), change_password = False, tests = tests) 
 
+@app.route('/dictionary',  methods=['GET', 'POST'])
+def dictionary():
+    if not session["logged_in"]:
+        return home()
+    if request.method == "POST":
+        query = request.form.get('search_query', '').strip()
+        braille_data = convert_to_braille(query)
+        # Removing extra bracket from braille translation if there is multiple matrices
+        braille_data = braille_data[0] if isinstance(braille_data, list) and isinstance(braille_data[0], list) else braille_data
+        return render_template('dictionary.html', braille_data=braille_data, query=query)
+    
+    return render_template('dictionary.html', braille_data=None)
+
+    
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000, debug=True)
