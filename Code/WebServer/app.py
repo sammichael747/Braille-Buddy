@@ -13,10 +13,10 @@ app = Flask(__name__)
 
 app.secret_key = os.urandom(8)
 
-BB_RPI_IP = "localhost" 
+BB_RPI_IP = "sammpi.local" 
 BB_RPI_PORT = 6000 
 
-DB_RPI_IP = "localhost" 
+DB_RPI_IP = "raspberrypi.local" 
 
 def send_to_bb_rpi(message):
     """
