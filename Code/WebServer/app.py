@@ -224,6 +224,11 @@ def dictionary():
     
     return render_template('dictionary.html', braille_data=None)
 
+@app.route('/brailleinfo')
+def brailleinfo():
+    if not session["logged_in"]:
+        return home()
+    return render_template('braille_info.html')
     
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000, debug=True)
