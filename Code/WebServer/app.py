@@ -200,6 +200,16 @@ def reading_mode():
         return home()
     return render_template('reading_mode.html') 
 
+def calculate_average(tests):
+    """
+    Calculate the average score of completed tests
+    """
+    if tests:
+        total_score = sum(test['score'] for test in tests)
+        average_score = total_score / len(tests)
+        return round(average_score, 2)
+    return 0
+
 @app.route('/settings')
 def settings():
     if not session["logged_in"]:
@@ -208,8 +218,9 @@ def settings():
     status = db_rq.get(f"http://{DB_RPI_IP}:10000/data/tests?email={session['email']}")  
     if status.status_code == 200:
         tests = status.json()["data"]
+        average_score = calculate_average(tests)
 
-    return render_template('settings.html', email = session["email"], password = "*" * len(session["password"]), change_password = False, tests = tests) 
+    return render_template('settings.html', email = session["email"], password = "*" * len(session["password"]), change_password = False, tests = tests, average_score = average_score) 
 
 @app.route('/dictionary',  methods=['GET', 'POST'])
 def dictionary():
