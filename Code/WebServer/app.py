@@ -218,8 +218,6 @@ def dictionary():
     if request.method == "POST":
         query = request.form.get('search_query', '').strip()
         braille_data = convert_to_braille(query)
-        # Removing extra bracket from braille translation if there is multiple matrices
-        braille_data = braille_data[0] if isinstance(braille_data, list) and isinstance(braille_data[0], list) else braille_data
         return render_template('dictionary.html', braille_data=braille_data, query=query)
     
     return render_template('dictionary.html', braille_data=None)

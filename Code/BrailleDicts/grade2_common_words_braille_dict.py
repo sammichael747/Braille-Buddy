@@ -1,4 +1,8 @@
 def commonWords_ToMatrix() :
+    """
+    Returns a dictionary mapping common words 
+    to their corresponding Braille representation
+    """
     return {
     # Strong Contractions
     "and" : [

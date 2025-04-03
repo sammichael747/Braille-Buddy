@@ -1,6 +1,10 @@
 from .grade1_braille_dict import grd1_letter_charToMatrix
 
 def shortwords() : 
+    """
+    Returns a dictionary mapping shortwords 
+    to their corresponding Braille representation
+    """
     grd1_dict = grd1_letter_charToMatrix()
     return {
     "about": [grd1_dict['a'], grd1_dict['b']],
