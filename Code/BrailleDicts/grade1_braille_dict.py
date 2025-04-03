@@ -1,10 +1,10 @@
 
 def grd1_num_charToMatrix():
-    return {
     """
     Returns a dictionary mapping numeric characters 
     to their corresponding Braille representation
     """
+    return {
     '0': [
              [False,True],
              [True,True],
