@@ -31,12 +31,12 @@ complete = True
 index = 0
 
 # Define GPIO pins for each dot
-PIN1 = 17 
-PIN2 = 27
-PIN3 = 6
-PIN4 = 23
-PIN5 = 12
-PIN6 = 19
+PIN1 = 19    
+PIN2 = 12
+PIN3 = 23
+PIN4 = 6
+PIN5 = 27
+PIN6 = 17
 
 # Set up GPIO 
 GPIO.setmode(GPIO.BCM)
