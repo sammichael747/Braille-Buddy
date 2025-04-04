@@ -53,7 +53,7 @@ def extract_text(file_path, file_name):
         confidence_interval = int(results["conf"][i]) 
           
         # Filter weak indentified text locations via confidence interval
-        if confidence_interval > 70: 
+        if confidence_interval > 80: 
               
             # Output in terinal
             print(f"Confidence: {confidence_interval}") 

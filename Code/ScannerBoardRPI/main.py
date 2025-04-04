@@ -13,7 +13,7 @@ import socket
 import pickle
 from image_to_txt import extract_text
 
-BB_RPI_IP = "localhost" # Change to "localhost" for testing on local machine
+BB_RPI_IP = "sammpi.local" # Change to "localhost" for testing on local machine
 BB_RPI_PORT = 6000
 
 # Image Directories 
