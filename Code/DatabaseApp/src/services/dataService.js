@@ -1,6 +1,6 @@
 import { formatDate, openDatabases, sendEmailNotification } from '../utils/commonUtils.js';
 import { emailTransporter, firebaseConnect, sqlConnect } from '../utils/connectionUtils.js';
-import { QUERIES, crudQuery, selectQuery } from '../utils/queryUtils.js';
+import { QUERIES, crudQuery, selectQuery, getValueFromQuery } from '../utils/queryUtils.js';
 
 export class DataService {
 

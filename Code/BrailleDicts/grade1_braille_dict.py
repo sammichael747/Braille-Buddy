@@ -1,111 +1,67 @@
 
 def grd1_num_charToMatrix():
+    """
+    Returns a dictionary mapping numeric characters 
+    to their corresponding Braille representation
+    """
     return {
-    """
     '0': [
-            [False,True],
-            [True,True],
-            [False,False]
-        ],
+             [False,True],
+             [True,True],
+             [False,False]
+         ],
     '1': [
-            [True,False],
-            [False,False],
-            [False,False]
-        ],
+             [True,False],
+             [False,False],
+             [False,False]
+         ],
     '2': [
-            [True,False],
-            [True,False],
-            [False,False]
-        ],
+             [True,False],
+             [True,False],
+             [False,False]
+         ],
     '3': [
-            [True,True],
-            [False,False],
-            [False,False]
-        ],
+             [True,True],
+             [False,False],
+             [False,False]
+         ],
     '4': [
-            [True,True],
-            [False,True],
-            [False,False]
-        ],
+             [True,True],
+             [False,True],
+             [False,False]
+         ],
     '5': [
-            [True,False],
-            [False,True],
-            [False,False]
-        ],
+             [True,False],
+             [False,True],
+             [False,False]
+         ],
     '6': [
-            [True,True],
-            [True,False],
-            [False,False]
-        ],
+             [True,True],
+             [True,False],
+             [False,False]
+         ],
     '7': [
-            [True,True],
-            [True,True],
-            [False,False]
-        ],
+             [True,True],
+             [True,True],
+             [False,False]
+         ],
     '8': [
-            [True,False],
-            [True,True],
-            [False,False]
-        ],
+             [True,False],
+             [True,True],
+             [False,False]
+         ],
     '9': [
-            [False,True],
-            [True,False],
-            [False,False]
-        ]
-    """
-    '0': [
-            [True,False],
-            [False,True],
-            [True,True]
-        ],
-    '1': [
-            [True,False],
-            [True,False],
-            [False,False]
-        ],
-    '2': [
-            [True,False],
-            [True,False],
-            [False,False]
-        ],
-    '3': [
-            [True,True],
-            [False,False],
-            [False,False]
-        ],
-    '4': [
-            [True,True],
-            [False,True],
-            [False,False]
-        ],
-    '5': [
-            [True,False],
-            [False,True],
-            [False,False]
-        ],
-    '6': [
-            [True,False],
-            [False,True],
-            [True,True]
-        ],
-    '7': [
-            [True,False],
-            [False,True],
-            [True,True]
-        ],
-    '8': [
-            [True,False],
-            [False,True],
-            [True,True]
-        ],
-    '9': [
-            [True,False],
-            [False,True],
-            [True,True]
-        ]
+             [False,True],
+             [True,False],
+             [False,False]
+         ]
     }
 
 def grd1_letter_charToMatrix():
+    """
+    Returns a dictionary mapping grade 1 characters 
+    to their corresponding Braille representation
+    """
     return {
     " " : [[False,False],[False,False],[False,False]],
     "a" : [

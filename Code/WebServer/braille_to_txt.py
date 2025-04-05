@@ -17,11 +17,14 @@ def convert_to_grd1_braille(word: str) -> list[list[bool]]:
     This is known as grade 1 braille
     """
     translated_word = []
-    for char in word:
+    inside_number = False # Track to check if we are inside a numeric sequence
+    for i, char in enumerate(word):
         if char.lower() in grd1_letter_charToMatrix():
             translated_word.append(grd1_letter_charToMatrix()[char.lower()])
-        elif char in grd1_num_charToMatrix(): # For numbers, must add numeric symbol first 
-            translated_word.append(NUMERIC_SYMBOL) 
+        elif char in grd1_num_charToMatrix(): # For numbers, must add numeric symbol in the beginning of number sequence
+            if not inside_number:
+                translated_word.append(NUMERIC_SYMBOL)
+                inside_number = True
             translated_word.append(grd1_num_charToMatrix()[char])
         else:
             print("Error translating: ", char)
@@ -38,9 +41,9 @@ def convert_to_braille(chars: str) -> list[list[bool]]:
     words = chars.split(" ")  # Splits at spaces
     for i, word in enumerate(words):
         if word in shortwords(): # Checks if its in the shortform words dict
-            message.append(shortwords()[word])
+            message.extend(shortwords()[word])
         elif word in commonWords_ToMatrix(): # Checks if its in the common words dict
-            message.append(commonWords_ToMatrix()[word])
+            message.extend(commonWords_ToMatrix()[word])
         else: 
             found_affix = False
             for key in affixDict(): # Checks if part of the word is in the affix dict 

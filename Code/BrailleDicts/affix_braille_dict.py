@@ -1,4 +1,8 @@
 def affixDict():
+    """
+    Returns a dictionary mapping affix words 
+    to their corresponding Braille representation
+    """
     return {
     # strong groupsigns
     "ch": [[True, False], [False, False], [False, True]],

@@ -13,10 +13,10 @@ app = Flask(__name__)
 
 app.secret_key = os.urandom(8)
 
-BB_RPI_IP = "localhost" 
+BB_RPI_IP = "sammpi.local" 
 BB_RPI_PORT = 6000 
 
-DB_RPI_IP = "localhost" 
+DB_RPI_IP = "raspberrypi.local" 
 
 def send_to_bb_rpi(message):
     """
@@ -44,8 +44,8 @@ def braille_test_data():
 
 def boolean_matrix_conversion(chars, mode):
     """
-    Algorithm to convert the character list to braille (2 by 3 boolean matrix) 
-    The first append "[True, True, True],[True, True, True]" indicates that we are in learning mode
+    Algorithm to convert the character list to braille (3 by 2 boolean matrix) 
+    The first append "[True, True], [True,True], [True, True]" indicates that we are in learning mode
     Mode "0" indicates learning mode and mode "1" indicates reading mode
     """
     message = []
@@ -200,6 +200,16 @@ def reading_mode():
         return home()
     return render_template('reading_mode.html') 
 
+def calculate_average(tests):
+    """
+    Calculate the average score of completed tests
+    """
+    if tests:
+        total_score = sum(test['score'] for test in tests)
+        average_score = total_score / len(tests)
+        return round(average_score, 2)
+    return 0
+
 @app.route('/settings')
 def settings():
     if not session["logged_in"]:
@@ -208,8 +218,26 @@ def settings():
     status = db_rq.get(f"http://{DB_RPI_IP}:10000/data/tests?email={session['email']}")  
     if status.status_code == 200:
         tests = status.json()["data"]
+        average_score = calculate_average(tests)
 
-    return render_template('settings.html', email = session["email"], password = "*" * len(session["password"]), change_password = False, tests = tests) 
+    return render_template('settings.html', email = session["email"], password = "*" * len(session["password"]), change_password = False, tests = tests, average_score = average_score) 
 
+@app.route('/dictionary',  methods=['GET', 'POST'])
+def dictionary():
+    if not session["logged_in"]:
+        return home()
+    if request.method == "POST":
+        query = request.form.get('search_query', '').strip()
+        braille_data = convert_to_braille(query)
+        return render_template('dictionary.html', braille_data=braille_data, query=query)
+    
+    return render_template('dictionary.html', braille_data=None)
+
+@app.route('/brailleinfo')
+def brailleinfo():
+    if not session["logged_in"]:
+        return home()
+    return render_template('braille_info.html')
+    
 if __name__ == "__main__":
     app.run(host='0.0.0.0', port=5000, debug=True)

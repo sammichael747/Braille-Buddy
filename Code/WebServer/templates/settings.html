@@ -35,6 +35,12 @@
                     <li class="nav-item">
                         <a class="nav-link active" href="#">Settings</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dictionary">Dictionary</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/brailleinfo">Intro to Braille</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -98,6 +104,8 @@
             <p>Data of up to your last 10 tests:</p>
             {% if tests == [] %}
             <p>&nbsp;&nbsp;&nbsp;&nbsp;You have not completed any tests</p>
+            {% else %}
+            <p>&nbsp;&nbsp;&nbsp;&nbsp;Average Score: {{average_score}}/10</p>
             {% endif %}
             {% for test in tests %}
             <p>&nbsp;&nbsp;&nbsp;&nbsp;{{loop.index}}. Score: {{test["score"]}}/10, Duration of test: {{test["timeToComplete"]}}, Date of test: {{test["dateOfTest"]}}</p>
