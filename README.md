@@ -1,16 +1,13 @@
 # Roadmap of Code Repository for L1-G3's Braille Buddy System
-### Group L1-G3
-### SYSC 3010 
-### Team Members
+
 - Dania Mahmoud 
 - Joseph Marques
 - Sam Michael 
 - Hamnah Qureshi 
 - Varrahan Uthayan 
-### TA: Albert Lin 
 
 ## What is the Braille Buddy?
-Braille Buddy is a dual-mode, real-time text-to-Braille converter. The Braille Buddy is composed of a Braille Board and Scanner Board subsystems. The Braille Board subsystem consists of a board with a layout of 2-by-3 pins connected to solenoids that raise and drop when a signal is sent to it. This rising and dropping of pins will form the translated Braille letters. The Scanner Board subsystem consists of a frame with a button on the bottom right of the frame and an RPI’s LED matrix and camera hovering centrally over the frame. Once the user pushes the button to take a picture, the camera snaps a picture of the document, which is then passed through an image-to-text ML algorithm that will then be converted to Braille and outputted on the Braille Board. The Braille Buddy's GUI interface enables users to upload files from their local computer and translate those to Braille in addition to taking images of physical documents they have via the Scanner Board. As mentioned above, the Braille Buddy is a dual-mode device, meaning that users can both read and learn Braille. There is a learning mode where users can take tests composed of 10 questions, where a letter will be displayed on the Braille Board and the user must type in the correct letter into the GUI. All the user’s test scores are then saved into the database so that users can see their learning progression over time.  
+Braille Buddy is a dual-mode, real-time text-to-Braille converter using multiple Raspberry PIs. The Braille Buddy is composed of a Braille Board and Scanner Board subsystems. The Braille Board subsystem consists of a board with a layout of 2-by-3 pins connected to solenoids that raise and drop when a signal is sent to it. This rising and dropping of pins will form the translated Braille letters. The Scanner Board subsystem consists of a frame with a button on the bottom right of the frame and an RPI’s LED matrix and camera hovering centrally over the frame. Once the user pushes the button to take a picture, the camera snaps a picture of the document, which is then passed through an image-to-text ML algorithm that will then be converted to Braille and outputted on the Braille Board. The Braille Buddy's GUI interface enables users to upload files from their local computer and translate those to Braille in addition to taking images of physical documents they have via the Scanner Board. As mentioned above, the Braille Buddy is a dual-mode device, meaning that users can both read and learn Braille. There is a learning mode where users can take tests composed of 10 questions, where a letter will be displayed on the Braille Board and the user must type in the correct letter into the GUI. All the user’s test scores are then saved into the database so that users can see their learning progression over time.  
 
 ## Working Directory
 ### [The Database](Code/DatabaseApp)
@@ -94,3 +91,18 @@ pip install -r requirements.txt
 The user may now press the push button to snap a picture of their document placed on the scanner board.
 This will trigger the image-to-text algorithm that will then be translated to Braille and sent 
 matrix by matrix to the Braille Board's RPI.
+
+## Licensing
+
+Copyright © 2025 Carleton University. All rights reserved.
+
+This work and all associated materials are the intellectual property of Carleton University and are protected under Canadian copyright law.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this work and associated documentation files (the “Materials”), to use, reproduce, and distribute the Materials for **non-commercial educational and research purposes only**, subject to the following conditions:
+
+- The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Materials.
+- The name of Carleton University and its logos shall not be used in advertising or publicity pertaining to the distribution of the Materials without prior written permission.
+- Users must ensure that proper attribution is given and that the Materials are not presented as their own original work. Any unauthorized use that constitutes plagiarism or academic misconduct is strictly prohibited.
+
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL CARLETON UNIVERSITY BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MATERIALS OR THE USE OR OTHER DEALINGS IN THE MATERIALS.
+
