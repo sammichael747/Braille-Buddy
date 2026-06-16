@@ -1,9 +1,9 @@
 # Roadmap of Code Repository for Braille Buddy System
 
+- Sam Michael 
 - Varrahan Uthayan
 - Dania Mahmoud 
 - Joseph Marques
-- Sam Michael 
 - Hamnah Qureshi  
 
 ## What is the Braille Buddy?
